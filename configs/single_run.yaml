@@ -1,0 +1,30 @@
+
+experiment: single_run
+seed: 0
+problem: {n: 60, m: 20, s: 3, r: 1, psd: false}
+trials: 5
+success_tol: 1.0e-4
+
+algorithms:
+  none: {type: iht, head: identity, tail: bisparse}
+  alg1: {type: iht, head: alg1,     tail: bisparse}
+  alg2: {type: iht, head: alg2,     tail: bisparse}
+  wf:
+    type: wirtinger_flow
+    initialization: { type: spectral, projection: bisparse }
+    loss_function: square
+    step_size: { type: constant, mu: 0.01 }
+    max_iter: 1000
+
+recording:
+  errors: true
+  diagnostics: true
+  iterates: selected
+  trials: [0, 1]
+  every: 1
+
+output:
+  root: results
+  plots: [convergence]
+  formats: [png]
+

@@ -1,0 +1,8 @@
+# experiment output (large .npz files, figures)
+results/
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+AGENTS.md

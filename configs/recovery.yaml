@@ -1,0 +1,34 @@
+# Success rate vs number of measurements.  python cli.py run configs/recovery.yaml
+experiment: recovery
+seed: 0
+problem: {n: 60, s: 3, r: 1, psd: false}
+m: {start: 10, stop: 100, step: 10}
+trials: 50
+success_tol: 1.0e-4
+
+algorithms:
+  none: {type: iht, head: identity, tail: bisparse, max_iter: 300, tol: 1.0e-8}
+  alg1: {type: iht, head: alg1,     tail: bisparse, max_iter: 300, tol: 1.0e-8}
+  alg2: {type: iht, head: alg2,     tail: bisparse, max_iter: 300, tol: 1.0e-8}
+  wf:
+    type: wirtinger_flow
+    initialization: { type: spectral, projection: bisparse }
+    loss_function: square
+    step_size: { type: constant, mu: 0.01 }
+    max_iter: 1000
+
+recording:
+  errors: true
+  diagnostics: false
+  iterates: selected
+  trials: [0]
+  every: 1
+  dtype: float32
+
+output:
+  root: results
+  name: null
+  plots: [recovery, convergence]
+  formats: [png]
+  plot_options:
+    convergence: {keys: null, metric: rel_error}
