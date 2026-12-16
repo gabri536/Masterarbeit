@@ -70,7 +70,7 @@ class MyAlgo(Algorithm):
         for k in range(self.max_iter):
             ...
             if recorder is not None:
-                recorder.step(k, X, rel_error=..., residual=..., grad=G)   # any named parts
+                recorder.step(k, X, rel_error=..., residual=..., grad=...)   # any named parts
         return SolveResult(X=X, n_iter=k + 1)
 ```
 Import it in `recovery/algorithms/__init__.py`, then use it in a config:
