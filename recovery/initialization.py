@@ -22,7 +22,7 @@ class SpectralInit(Initialization):
     name = "spectral"
 
     def __init__(self, projection: "str | Projection" = "identity", rank: int | None = None,
-                 normalize: bool = True):
+                 normalize: bool = False):
         self.projection = get_projection(projection)
         self.rank = rank
         self.normalize = normalize
@@ -31,11 +31,12 @@ class SpectralInit(Initialization):
         p = problem
         r = self.rank or p.r
         Y = p.op.adjoint(p.y)
+        projection_head = get_projection("alg1")
 
         if self.projection.name == "identity":
             X0 = low_rank_projection(Y, r)
         else:
-            X0 = self.projection(Y, p.s, r).matrix
+            X0 = self.projection(projection_head(Y, p.s, r).matrix, p.s, r).matrix
 
         if self.normalize:
             norm = np.linalg.norm(X0)

@@ -2,6 +2,7 @@ import numpy as np
 
 from recovery.algorithms.base import Algorithm, SolveResult, register
 from recovery.problem import Problem
+from recovery.projections import get_projection
 from recovery.recording import Recorder
 from recovery.utils.metrics import relative_error
 
@@ -29,11 +30,16 @@ class WirtingerFlow(Algorithm):
         s, r, n, m = p.s, p.r, p.n, p.m
         y = p.y
         z = self.initialization(p)
+        if recorder is not None:
+            recorder.initial(z)
 
         converged = diverged = False
         k = 0
         z0_magnitude = np.linalg.norm(z) ** 2
         y_norm = np.linalg.norm(y)
+
+        projection = get_projection("bisparse")
+        projection_head = get_projection("alg1")
 
         for k in range(self.max_iter):
 
@@ -45,7 +51,7 @@ class WirtingerFlow(Algorithm):
 
             grad = self.loss_function.gradient(residual, z, p.op)
             step_size = self.step_size(k + 1, z=z, grad=grad)
-            z = z - step_size / z0_magnitude * grad
+            z = projection(projection_head(z - step_size / z0_magnitude * grad, s,r).matrix, s,r).matrix
 
             err = relative_error(z, p.Z)
             if recorder is not None:
